@@ -1,62 +1,30 @@
-# Introdução ao JavaFX: Construindo uma Interface para Cadastro de Clientes
-
-Este repositório contém o material prático e teórico do minicurso **"Introdução ao JavaFX: Construindo uma interface para cadastro de clientes"**, ministrado durante o **WeekIT**, evento integrante da Semana de Tecnologia do **IFBA — Campus Vitória da Conquista**.
-
-O projeto é desenvolvido do zero utilizando a IDE **IntelliJ IDEA**.
-
----
-
-## 📌 Pré-requisitos
-
-Para acompanhar o minicurso e executar o projeto sem problemas, certifique-se de ter instalado:
-
-* **JDK Java 21+** *(fortemente recomendado)* ou Java 17+.
-* **Scene Builder** (para edição visual das telas `.fxml`).
-* **IntelliJ IDEA** (Community ou Ultimate).
-
-> ⚠️ **Observações Importantes:**
-> * Nas versões mais recentes do IntelliJ IDEA, não é necessário configurar o SDK do JavaFX manualmente. Caso você esteja utilizando uma versão antiga da IDE ou precise configurar o JavaFX por fora, siga as orientações no [Manual de Configuração Manual do JavaFX](docs/Configuração%20Manual%20javaFx.md).
-> * O **Java 21+** possui alta compatibilidade com as versões recentes do JavaFX. Caso opte pelo Java 17, certifique-se de utilizar a versão do JavaFX correspondente ao JDK 17.
-
----
-
-## 🎯 Objetivos do Minicurso
-
-O objetivo principal é introduzir os alunos ao ecossistema JavaFX de forma prática e estruturada. Durante o minicurso, abordaremos:
-
-* **Construção de Interfaces Visuais**: Criação e edição de arquivos `.fxml` utilizando o Scene Builder.
-* **Integração MVC**: Vinculação de elementos visuais e eventos de clique às suas respectivas classes *Controller*.
-* **Gerenciamento de Navegação**: Troca de telas simples, limpa e reutilizável utilizando o `NavigationManager`.
-* **Tratamento de Alertas**: Uso inteligente do `Alert` para exibições de erros e mensagens do sistema.
-
-> 💡 *Devido ao tempo reduzido do evento, não abordaremos a estilização com arquivos CSS. No entanto, o conteúdo cobrirá todos os pilares essenciais para criar aplicações JavaFX funcionais e organizadas.*
-
----
-
-## 📚 Documentação do Projeto
-
-* 🗺️ **Roteiro do Minicurso**: Acompanhe o passo a passo da aula pelo [Roteiro Oficial](docs/Roteiro.md).
-* 🛠️ **Suporte e Solução de Erros**: Teve problemas de execução ou versão? Acesse o [Manual de Resolução de Problemas](docs/Manual%20de%20resolucao%20de%20bugs.md).
-* ☕ **Criação de arquivo Jar e Artifact**: Guia para a criação do executavel do seu projeto:[Tutorial para a criação do JAR](docs/jar_tutorial.md)
----
-
-## 🖥️ Demonstração da Aplicação
-
-### 1. Tela de Menu
-Interface principal onde o usuário pode optar por cadastrar novos clientes ou listar os já cadastrados na sessão.
-
-![Tela de Menu](/docs/images/telaMenu.png)
-
-### 2. Tela de Cadastro
-Interface para inserção de dados do cliente (Nome, Idade e Telefone).
-* **Validações**: Se o usuário deixar campos em branco ou digitar letras no campo numérico, o sistema emite um alerta de erro via `AlertManager` impedindo o cadastro incorreto.
-
-![Tela de Cadastro](/docs/images/telaCadastro.png)
-
-
-## Avaliação do minicurso
-Avalie em:[https://forms.gle/stSRqnQ2K54tokWG8](https://forms.gle/stSRqnQ2K54tokWG8)
-
-
-## Acesso ao projeto
-Acesse o projeto em [https://github.com/Nuillexe/minicurso-javafx](https://github.com/Nuillexe/minicurso-javafx)
+🌦️ Sistema de Monitoramento Meteorológico (Meteo)Este repositório contém o código-fonte e a documentação da aplicação Web desenvolvida para o controle, visualização e monitoramento em tempo real de uma Estação Meteorológica Autônoma, disciplina de Programação para a Web I (Unidades I, II e III) do curso de Bacharelado em Sistemas de Informação do IFBA — Campus Vitória da Conquista.Professor: Bruno Silvério CostaLocalização Monitorada: IFBA — Campus Vitória da Conquista (-14.8530° S, -40.8408° O)📌 Pré-requisitos e TecnologiasPara executar e desenvolver o projeto localmente, certifique-se de ter instalado:JDK Java 17+ (para compilar e rodar o servidor simulador da estação).Node.js & TypeScript (tsc) (para compilar os módulos .ts para js/dist/).Navegador Web + Servidor Local (ex: extensão Live Server do VS Code para evitar bloqueios de CORS nas requisições AJAX).⚠️ Observações Técnicas Importantes (Diretrizes da Disciplina):Comunicação Textual: O servidor Java (EstacaoMeteorologicaServer.java) responde estritamente em texto plano (sem XML).Stack Permitida: Apenas HTML5, CSS3, Bootstrap, jQuery e TypeScript/JavaScript são utilizados no frontend.Geolocalização: O bloco de mapa utiliza a API do Google Maps centralizada nas coordenadas oficiais do IFBA — Campus Vitória da Conquista.Menu Lateral Simplificado: A barra lateral de navegação (sidebar) presente nas telas internas deve conter exclusivamente dois botões de navegação: um para Dashboard (index.html) e outro para Configuração (configuracao.html), além da opção de encerrar sessão (Logout).🎯 Arquitetura das 3 Telas do SistemaA aplicação é dividida em três interfaces principais, integradas via sessão (sessionStorage) e preferências de layout (localStorage):Tela de Login (login.html):Autenticação de usuário junto ao servidor Java (/aut?usuario=...&senha=...).Armazenamento do TOKEN de sessão e redirecionamento seguro para o Dashboard.Tela de Dashboard (index.html):Possui o menu lateral simplificado (botões Dashboard e Configuração).Exibição de todos os dados meteorológicos através de Gauges, Blocos de Texto, Histograma Simples, Histograma Sobreposto (Chuva $\times$ Temperatura) e Mapa (Google Maps - IFBA).Renderização dinâmica respeitando a ordem e a visibilidade definidas na tela de configuração.Tela de Configuração (configuracao.html):Mantém o mesmo menu lateral simplificado para retorno rápido ao Dashboard.Personalização do Layout: Permite ao usuário escolher quais blocos (widgets) aparecerão no Dashboard e reordenar sua posição (subir/descer ou definir ordem numérica), salvando a estrutura no localStorage.Administração da Estação: Envio de comandos /set ao servidor para ativar/desativar sensores e ajustar frequências de amostragem.🔌 Mapeamento dos Sensores (Protocolo Java $\rightarrow$ TypeScript)Como o servidor Java retorna valores simulados para as portas analógicas (a1–a10) e digitais (d1–d2), o módulo ts/sensors.ts estabelece a seguinte relação fixa para alimentar os componentes visuais exigidos na avaliação:ID no ServidorGrandeza MeteorológicaUnidadeComponente no Dashboarda1Temperatura Ambiente°CGauge + Histograma Simples + Histograma Sobrepostoa2Umidade Relativa do Ar%Gauge (Ar Atmosférico)a3Radiação Solar (Solarização)W/m²Bloco de Textoa4Temperatura de Relva°CBloco de Textoa5Umidade do Solo%Gauge (Umidade do Solo)a6Pluviômetro (Chuva Acumulada)mmHistograma Sobreposto (Chuva $\times$ Temperatura)a7Velocidade do Ventokm/hBloco Numérico / Indicador de Ventoa8Direção do Vento°Gráfico de Rosa dos Ventos / Bússolad1Pressão BarométricahPaBloco de Textod2Índice UVUVBloco de Texto👥 Divisão de Papéis e Arquivos da Equipe (6 Membros)Cada integrante possui domínio exclusivo sobre seus respectivos arquivos para evitar conflitos no GitHub:👑 Membro 1 (Coordenador): GitHub, Integração e Servidor JavaArquivos: server/EstacaoMeteorologicaServer.java, package.json, tsconfig.json, README.md.Atividades:Administrar o repositório no GitHub (gerenciamento de branches, revisão de Pull Requests e organização das entregas).Configurar e executar o servidor Java, garantindo o funcionamento das rotas HTTP (/aut, /get, /set, /exit) e a disponibilidade das portas a1..a8 e d1..d2.🔐 Membro 2: Tela de Login e AutenticaçãoArquivos: login.html, css/login.css, ts/auth.ts (js/dist/auth.js).Atividades:Construir a interface de login responsiva com Bootstrap.Implementar o envio do comando /aut, salvar o TOKEN retornado no sessionStorage, bloquear acesso direto ao index.html e configuracao.html sem login ativo e conectar a ação de logout (/exit) ao botão da barra lateral/topo.📡 Membro 3: Comunicação HTTP (API) e Tipagem dos SensoresArquivos: ts/api.ts, ts/sensors.ts (js/dist/api.js, js/dist/sensors.js).Atividades:Centralizar as requisições jQuery AJAX (dataType: 'text') em api.ts, anexando o token e tratando os códigos de erro do protocolo (-1 a -7).Implementar a tabela de mapeamento dos sensores (a1..a8, d1..d2) em sensors.ts, convertendo as respostas vXXXX em objetos tipados com nome, valor e unidade de medida.📊 Membro 4: Gráficos e Séries HistóricasArquivos: ts/charts.ts (js/dist/charts.js).Atividades:Implementar os Gauges / Gráficos de Barra para dados instantâneos (Temperatura, Umidade, Vento).Implementar o Histograma Simples para séries temporais individuais.Implementar o Histograma Sobreposto comparando Chuva (mm) e Temperatura (°C) no mesmo gráfico.🧩 Membro 5: Tela de Dashboard, Menu Lateral Base e Renderização DinâmicaArquivos: index.html, ts/widgets.ts, ts/main.ts, css/dashboard.css, css/components.css.Atividades:Estruturar o HTML e CSS do Dashboard, criando o componente visual do menu lateral (sidebar) contendo apenas os botões para Dashboard e Configuração (além da área de usuário/logout).Implementar em widgets.ts a leitura das configurações salvas no localStorage para exibir, ocultar e ordenar os blocos do dashboard conforme definido pelo usuário.⚙️ Membro 6: Tela de Configuração de Layout, Google Maps e Estilos GlobaisArquivos: configuracao.html, css/configuracao.css, ts/settings.ts, css/style.css, assets/.Atividades:Desenvolver a Tela de Configuração (configuracao.html), replicando a mesma barra lateral simplificada (Dashboard / Configuração) criada pelo Membro 5 para manter a navegação consistente entre as duas telas.Construir a interface onde o usuário ativa/desativa e reordena os blocos do dashboard (salvando no localStorage) e ajusta parâmetros do servidor (/set).Integrar a API do Google Maps no bloco de localização apontando para o IFBA — Campus Vitória da Conquista e manter a identidade visual global em css/style.css.📂 Estrutura de Diretóriosestacao-meteorologica/
+├── index.html               # Tela Principal: Dashboard de monitoramento
+├── login.html               # Tela de Autenticação do usuário
+├── configuracao.html        # Tela de Configuração de layout do Dashboard e sensores
+├── css/
+│   ├── style.css            # Estilos globais (paleta de cores, fontes, sidebar base)
+│   ├── login.css            # Estilos exclusivos da tela de login
+│   ├── dashboard.css        # Grid e estrutura do painel principal
+│   ├── configuracao.css     # Estilos da tela de personalização de widgets
+│   └── components.css       # Estilos dos cards, gauges e botões
+├── ts/
+│   ├── main.ts              # Inicialização geral do sistema
+│   ├── api.ts               # Comunicação HTTP via jQuery AJAX (texto plano)
+│   ├── auth.ts              # Controle de login, token e sessão
+│   ├── sensors.ts           # Mapeamento e tipagem das portas a1..a8 e d1..d2
+│   ├── charts.ts            # Gauges, histograma simples e histograma sobreposto
+│   ├── widgets.ts           # Leitura do layout salvo e renderização dos blocos no Dashboard
+│   └── settings.ts          # Lógica da tela de configuração (reordenação + comandos /set)
+├── js/dist/                 # Arquivos JavaScript compilados pelo TypeScript
+├── assets/                  # Imagens e ícones do sistema
+├── server/
+│   └── EstacaoMeteorologicaServer.java
+├── package.json
+├── tsconfig.json
+└── README.md
+🚀 Como Executar o Projeto1. Subir o Servidor Javajavac server/EstacaoMeteorologicaServer.java
+java -cp server EstacaoMeteorologicaServer
+O serviço responderá em http://localhost:8080.2. Compilar o TypeScriptnpm install
+npx tsc --watch
+3. Iniciar a Interface WebAbra o arquivo login.html utilizando um servidor local (como o Live Server no VS Code).
